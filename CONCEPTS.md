@@ -13,3 +13,17 @@
 | JWT decoding | New | بنفك ترميز الـpayload لقراءة بيانات المستخدم. الـbackend مسؤول عن التحقق من صحة الـtoken. | `src/features/auth/tokenStorage.ts` في decodeUser | `JWT payload`, `base64url TextDecoder` |
 | Refresh token rotation | New | بنستبدل التوكنات بعد التجديد. احتفظنا بالـaccess في الذاكرة والـrefresh في localStorage لاسترجاع الجلسة بعد reload. | `src/api/httpClient.ts` في rotate و`src/features/auth/tokenStorage.ts` في setTokens | `refresh token rotation`, `localStorage XSS` |
 | Shared Promise | New | كذا طلب بيستنى نتيجة عملية واحدة. استخدمناها لمنع تكرار التجديد لما طلبات ترجع 401 مع بعض. | `src/api/httpClient.ts` في refresh | `shared promise`, `single flight token refresh` |
+
+## Task F2 — Auth hardening
+
+| Name | Level | الفكرة واستخدامها هنا | Where | Search keywords |
+|---|---|---|---|---|
+| Session Restore on Startup | New | استرجاع الجلسة عند فتح التطبيق. بنجددها قبل قرار التحويل عشان Reload ما يخرجش المستخدم. | `AuthContext.tsx:restore` | `session restore`, `silent refresh` |
+| TypeScript Project References | New | إعدادات بتربط مشاريع TypeScript. استخدمنا tsc -b لفحص التطبيق وإعدادات Vite مع بعض. | `tsconfig.json:references`, `package.json:build` | `tsc -b`, `TypeScript project references` |
+| In-memory access token vs localStorage | New | ذاكرة كل Tab بتضيع مع Reload، والتخزين المحلي مشترك وبيدوم. خزّنا فيه refreshToken للاسترجاع وخلّينا accessToken في الذاكرة. راجع Rotation في F1. | `tokenStorage.ts:setTokens` | `in-memory token`, `localStorage persistence` |
+| Cross-tab Session Synchronization | New | توحيد الحساب بين التبويبات. بنغيّر رقم الجلسة لمنع إعادة طلب قديم بحساب جديد. | `tokenStorage.ts:setTokens`, `httpClient.ts:request` | `cross tab auth`, `session version` |
+| Web Locks API | New | قفل مشترك بين التبويبات. بنقرأ التوكن بعد دخول القفل عشان التبويبين ما يستهلكوش نفس القيمة. | `httpClient.ts:refresh`, `rotate` | `navigator.locks.request`, `Web Locks API` |
+| storage event | New | إشعار بتغيير التخزين من Tab تاني. بنستجيب للخروج وتغيير الحساب ونتجاهل التجديد العادي. | `tokenStorage.ts:listenForSessionChanges` | `Window storage event`, `StorageEvent key` |
+| Error normalization | New | توحيد أخطاء السيرفر. بنجمع رسائل الحقول ونفصل انقطاع الشبكة عشان نحتفظ بالجلسة لو العطل مؤقت. | `httpClient.ts:ApiError`, `send` | `ProblemDetails`, `fetch network error` |
+| AbortController and Promise.race | New | الأول بيلغي الطلب والتانية بتنتظر أول نتيجة. حددنا انتظار الخروج بخمس ثواني حتى أثناء التجديد. | `authApi.ts:logout` | `AbortController`, `Promise.race timeout` |
+| Vitest module isolation | New | بنحمّل نسختين مستقلتين من نفس الكود عشان نختبر Tabين بتخزين مشترك. | `auth.test.ts:tab` | `vi.resetModules`, `vi.stubGlobal` |

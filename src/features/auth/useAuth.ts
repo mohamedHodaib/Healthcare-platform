@@ -5,6 +5,8 @@ type AuthState = {
   user: User | null
   isAuthenticated: boolean
   isInitializing: boolean
+  initFailed: boolean
+  retry: () => Promise<void>
   login: (credentials: LoginRequest) => Promise<void>
   logout: () => Promise<void>
 }
