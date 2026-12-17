@@ -35,3 +35,14 @@ Keep it short and precise: no code dumps, only file:function references.
 Also maintain `CODE_MAP.md` at the repo root: a stable overview of the whole app (folder
 roles, layer rules, the main flows). Update it in place (do not append a log) whenever the
 architecture changes, and commit it with the task.
+
+## Teaching walkthrough for every implementation task
+
+- Before the summary sections, explain the code just implemented in simple Egyptian Arabic.
+  Start with the problem, then walk through the new or changed code in execution order.
+  Use short excerpts from the actual code and explain the important lines in detail.
+- Explain the related existing code alongside each change. Show who calls whom, what data
+  comes in, what changes, and where the result goes. Trace a concrete example across files.
+- Name each concept in English where it appears in the walkthrough. Explain what it means
+  and why we used it here, even when the concept was covered in an earlier task.
+- Keep the detailed walkthrough separate from the concise Concepts and Code map sections.

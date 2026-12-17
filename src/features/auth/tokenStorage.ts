@@ -27,7 +27,9 @@ function decodePart(part: string) {
 
 function decodeUser(token: string): User {
   const parts = token.split('.')
-  if (parts.length !== 3 || parts.some(part => !/^[\w-]+$/.test(part) || part.length % 4 === 1)) {
+  if (parts.length !== 3
+    || parts.some(part => !/^[\w-]+$/.test(part) 
+      || part.length % 4 === 1)) {
     throw new Error('Malformed JWT')
   }
   const header = decodePart(parts[0])

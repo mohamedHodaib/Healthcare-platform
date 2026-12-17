@@ -27,3 +27,13 @@
 | Error normalization | New | توحيد أخطاء السيرفر. بنجمع رسائل الحقول ونفصل انقطاع الشبكة عشان نحتفظ بالجلسة لو العطل مؤقت. | `httpClient.ts:ApiError`, `send` | `ProblemDetails`, `fetch network error` |
 | AbortController and Promise.race | New | الأول بيلغي الطلب والتانية بتنتظر أول نتيجة. حددنا انتظار الخروج بخمس ثواني حتى أثناء التجديد. | `authApi.ts:logout` | `AbortController`, `Promise.race timeout` |
 | Vitest module isolation | New | بنحمّل نسختين مستقلتين من نفس الكود عشان نختبر Tabين بتخزين مشترك. | `auth.test.ts:tab` | `vi.resetModules`, `vi.stubGlobal` |
+
+## شرح Session Restore داخل AuthProvider
+
+راجع Session Restore on Startup في F2. الأمثلة هنا في `src/features/auth/AuthContext.tsx`.
+
+| Name | Level | الفكرة واستخدامها هنا | Where | Search keywords |
+|---|---|---|---|---|
+| useRef | New | بيحتفظ بقيمة بين مرات العرض وتغييرها ما بيطلبش Render. بنحفظ رقم آخر محاولة عشان القديمة ماتغيرش حالة الشاشة. | AuthProvider وrestore | React useRef, useRef mutable value |
+| useCallback | New | بيثبّت مرجع الدالة طالما dependencies ثابتة. ده بيمنع إعادة تشغيل Effect الاسترجاع مع كل Render. | restore وretry | React useCallback, useEffect dependencies |
+| Effect cleanup | New | دالة React بتشغلها قبل إعادة إعداد الـEffect وعند إزالة المكوّن. بنلغي مستمع التخزين وبنبطل تأثير المحاولات القديمة على الشاشة. | AuthProvider داخل useEffect | React effect cleanup, removeEventListener |
