@@ -51,3 +51,11 @@
 | Render-based redirect | New | ظهور user بيحدد عرض Navigate. بنرجع لـstate.from بعد الدخول أو استرجاع الجلسة من غير تحويل مكرر. | LoginPage.tsx:LoginPage وloginHelpers.ts:getRedirectTarget | React Router Navigate, location state |
 | Pure functions | Basic | نفس المدخلات بتدي نفس النتيجة من غير تغيير حالة التطبيق. فصلنا رسائل الأخطاء ومسار الرجوع لاختبارهم من غير DOM. | loginHelpers.ts:getLoginErrors وgetRedirectTarget | pure functions, Vitest test.each |
 | Test-driven development | New | بنكتب الاختبار قبل التنفيذ. الدوال المؤقتة أثبتت إن الاختبارات بتكتشف النتائج الغلط. | loginHelpers.test.ts:test.each | red green refactor, assertion failure |
+
+## Task F3.2b — getRedirectTarget edge cases
+
+| Name | Level | الفكرة واستخدامها هنا | Where | Search keywords |
+|---|---|---|---|---|
+| Open Redirect | New | تحويل المستخدم لوجهة خارجية من مدخل غير موثوق. اختبرنا رفض الشرطة العكسية في مسار الرجوع. | loginHelpers.ts:getRedirectTarget | open redirect, URL backslash |
+| Edge-case testing | Basic | اختبار حدود الشرط، زي قبول /login-help مع رفض /login/x. | loginHelpers.test.ts:redirects | edge case testing, boundary values |
+| Mutation testing | New | بنغيّر شرط مؤقتًا عشان نتأكد إن الاختبارات بتكشف الخطأ. جرّبنا أربع تغييرات في مسار الرجوع. | loginHelpers.test.ts:test.each | mutation testing, killed mutant |

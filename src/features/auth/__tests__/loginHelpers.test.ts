@@ -41,6 +41,14 @@ const redirects = [
   ['rejects login', { from: { pathname: '/login' } }, '/'],
   ['rejects nested login', { from: { pathname: '/login/x' } }, '/'],
   ['rejects non-string pathname', { from: { pathname: 12 } }, '/'],
+  ['rejects backslash at the start', { from: { pathname: '/\\evil.com' } }, '/'],
+  ['rejects backslash inside the path', { from: { pathname: '/a\\b' } }, '/'],
+  ['drops search without a question mark', { from: { pathname: '/a', search: 'x', hash: '' } }, '/a'],
+  ['drops hash without a number sign', { from: { pathname: '/a', search: '', hash: 'x' } }, '/a'],
+  ['keeps a valid search without a hash', { from: { pathname: '/a', search: '?p=1' } }, '/a?p=1'],
+  ['keeps a valid hash without a search', { from: { pathname: '/a', hash: '#top' } }, '/a#top'],
+  ['allows paths that only start with the word login', { from: { pathname: '/login-help' } }, '/login-help'],
+  ['ignores non-string search and hash', { from: { pathname: '/a', search: 5, hash: {} } }, '/a'],
 ] as const
 
 test.each(redirects)('%s', (_, state, expected) => {
