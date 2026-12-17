@@ -59,3 +59,16 @@
 | Open Redirect | New | تحويل المستخدم لوجهة خارجية من مدخل غير موثوق. اختبرنا رفض الشرطة العكسية في مسار الرجوع. | loginHelpers.ts:getRedirectTarget | open redirect, URL backslash |
 | Edge-case testing | Basic | اختبار حدود الشرط، زي قبول /login-help مع رفض /login/x. | loginHelpers.test.ts:redirects | edge case testing, boundary values |
 | Mutation testing | New | بنغيّر شرط مؤقتًا عشان نتأكد إن الاختبارات بتكشف الخطأ. جرّبنا أربع تغييرات في مسار الرجوع. | loginHelpers.test.ts:test.each | mutation testing, killed mutant |
+
+## Task F3.2c — i18n foundation
+
+| Name | Level | الفكرة واستخدامها هنا | Where | Search keywords |
+|---|---|---|---|---|
+| Internationalization (i18n) | New | بنفصل مفتاح الرسالة عن صياغتها عشان نفس المفتاح يخدم العربي والإنجليزي. | en.ts:en وar.ts:ar | i18n message keys, translation dictionaries |
+| TypeScript satisfies | New | بيفحص توافق القاموس مع النوع المطلوب. استخدمنا مفاتيح en عشان أي ترجمة عربية ناقصة توقف البناء. | en.ts:MessageKey وar.ts:ar | TypeScript satisfies, keyof typeof |
+| RTL | New | الكتابة من اليمين للشمال. بنرجع اتجاه العربية عشان الواجهة تستخدمه لاحقًا. | translate.ts:directionOf | HTML dir rtl, CSS logical properties |
+| String interpolation | New | استبدال المتغيرات في النص مرة واحدة بدالة عشان قيم زي $& تفضل حرفية. | translate.ts:translate | String replace callback, replacement patterns |
+| Own property | New | مفتاح مسجّل على الكائن نفسه. بنستبعد الموروث عشان مايتقريش كترجمة. | translate.ts:translate | Object.hasOwn, prototype inheritance |
+| Language detection | New | بنختار اللغة من الإعداد المحفوظ ثم تفضيلات المتصفح، والعربية هي الافتراضية. | translate.ts:detectLanguage | language subtag, navigator.languages |
+
+راجع Pure functions وTest-driven development في F3.2، وMutation testing في F3.2b.

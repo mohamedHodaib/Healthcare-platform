@@ -10,6 +10,12 @@
 - `api/__tests__/auth.test.ts` بيختبر الكود باستخدام Vitest ونسختين مستقلتين من الوحدات بنفس localStorage وقفل مشترك.
 - `features/auth/loginHelpers.ts` بيجمع رسائل الدخول وبيحدد مكان كل خطأ ومسار الرجوع. `features/auth/__tests__/loginHelpers.test.ts` بيختبر الدوال من غير DOM.
 
+## الترجمة
+
+- `i18n/en.ts` بيحدد مفاتيح الرسائل و`i18n/ar.ts` بيطابقها وقت الفحص. اختبارات `i18n/__tests__/translate.test.ts` بتراجع المفاتيح والمتغيرات وأسماء اللغات.
+- `i18n/translate.ts` مستقل عن React وAPI. detectLanguage بيفضّل اللغة المخزنة ثم أول لغة متصفح مدعومة ثم العربية. directionOf بيرجع اتجاه الكتابة. translate بيبحث بالترتيب ويعوّض المتغيرات مرة واحدة أو بيرجع المفتاح لو الترجمة غايبة.
+- الواجهة وloginHelpers لسه مش مربوطين بالقواميس.
+
 ## المسارات الرئيسية
 
 1. `LoginPage.handleSubmit` بيشغّل `useMutation` بدالة login من useAuth. عند الفشل بنمسح كلمة المرور وبنعرض رسائل getLoginErrors. عند النجاح AuthProvider.login بيحفظ AuthResult عن طريق setTokens. لما user يظهر، Navigate بيرجع للمسار الداخلي اللي ProtectedRoute حفظه في state.from أو للصفحة الرئيسية. التسجيل متاح في طبقة API فقط. التحقق من التوقيع مسؤولية السيرفر.
