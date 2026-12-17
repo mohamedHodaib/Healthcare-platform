@@ -6,7 +6,7 @@
 - `app/router.tsx` بيحمي / عن طريق ProtectedRoute. مسار /login وصفحة * متاحين للجميع. `pages/` فيها صفحات مؤقتة و`components/` للمكونات المشتركة.
 - الصفحات توصل للجلسة عن طريق `features/auth/useAuth.ts`. AuthProvider بيشترك في tokenStorage وبيتحكم في استرجاع الجلسة. ProtectedRoute بيتحقق من وجود أي دور مسموح.
 - `api/types.ts` عقد البيانات ومسارات /api. عنوان VITE_API_BASE_URL هو المضيف بس. `authApi.ts` لعمليات الحساب و`httpClient.ts` لإرسال الطلبات وتوحيد الأخطاء وتجديد الجلسة.
-- اتجاه الاعتماد: pages -> features -> api -> storage. ملف `features/auth/tokenStorage.ts` طبقة تخزين حتى لو مكانه في features. بيستورد تعريفات وclaims من types فقط، ومش بيستدعي HTTP أو React.
+- اتجاه الاعتماد هو `pages -> features -> api`. ملف `api/tokenStorage.ts` مسؤول عن تخزين الجلسة وبيستورد من `./types` فقط.
 - `api/__tests__/auth.test.ts` بيختبر الكود باستخدام Vitest ونسختين مستقلتين من الوحدات بنفس localStorage وقفل مشترك.
 
 ## المسارات الرئيسية

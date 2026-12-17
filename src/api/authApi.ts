@@ -1,6 +1,6 @@
 import { request } from './httpClient'
 import { authPaths, type AuthResult, type LoginRequest, type LogoutRequest, type RegisterRequest } from './types'
-import { clearMemory, clearTokens, getRefreshToken, getStoredId, getUser } from '@/features/auth/tokenStorage'
+import { clearMemory, clearTokens, getRefreshToken, getStoredId, getUser } from './tokenStorage'
 
 export { refresh, isRejectedRefresh } from './httpClient'
 

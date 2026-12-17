@@ -10,8 +10,8 @@
 | React Context | Basic | بيشارك بيانات بين الـcomponents. استخدمناه عشان الصفحات توصل للمستخدم وعمليات الدخول والخروج. | `src/features/auth/AuthContext.tsx` في AuthProvider و`useAuth.ts` في useAuth | `React createContext`, `React useContext` |
 | useSyncExternalStore | New | بيربط React ببيانات خارجها. بيحدّث الواجهة لما الـHTTP client يمسح الجلسة. | `src/features/auth/AuthContext.tsx` في AuthProvider و`tokenStorage.ts` في subscribe | `React useSyncExternalStore`, `getSnapshot subscribe` |
 | Fetch API | Basic | بيبعت HTTP requests. وحّدنا إرسال JSON وقراءة الأخطاء في ApiError. | `src/api/httpClient.ts` في send وrequest | `fetch response.ok`, `TypeScript custom Error` |
-| JWT decoding | New | بنفك ترميز الـpayload لقراءة بيانات المستخدم. الـbackend مسؤول عن التحقق من صحة الـtoken. | `src/features/auth/tokenStorage.ts` في decodeUser | `JWT payload`, `base64url TextDecoder` |
-| Refresh token rotation | New | بنستبدل التوكنات بعد التجديد. احتفظنا بالـaccess في الذاكرة والـrefresh في localStorage لاسترجاع الجلسة بعد reload. | `src/api/httpClient.ts` في rotate و`src/features/auth/tokenStorage.ts` في setTokens | `refresh token rotation`, `localStorage XSS` |
+| JWT decoding | New | بنفك ترميز الـpayload لقراءة بيانات المستخدم. الـbackend مسؤول عن التحقق من صحة الـtoken. | `src/api/tokenStorage.ts` في decodeUser | `JWT payload`, `base64url TextDecoder` |
+| Refresh token rotation | New | بنستبدل التوكنات بعد التجديد. احتفظنا بالـaccess في الذاكرة والـrefresh في localStorage لاسترجاع الجلسة بعد reload. | `src/api/httpClient.ts` في rotate و`src/api/tokenStorage.ts` في setTokens | `refresh token rotation`, `localStorage XSS` |
 | Shared Promise | New | كذا طلب بيستنى نتيجة عملية واحدة. استخدمناها لمنع تكرار التجديد لما طلبات ترجع 401 مع بعض. | `src/api/httpClient.ts` في refresh | `shared promise`, `single flight token refresh` |
 
 ## Task F2 — Auth hardening
@@ -37,3 +37,7 @@
 | useRef | New | بيحتفظ بقيمة بين مرات العرض وتغييرها ما بيطلبش Render. بنحفظ رقم آخر محاولة عشان القديمة ماتغيرش حالة الشاشة. | AuthProvider وrestore | React useRef, useRef mutable value |
 | useCallback | New | بيثبّت مرجع الدالة طالما dependencies ثابتة. ده بيمنع إعادة تشغيل Effect الاسترجاع مع كل Render. | restore وretry | React useCallback, useEffect dependencies |
 | Effect cleanup | New | دالة React بتشغلها قبل إعادة إعداد الـEffect وعند إزالة المكوّن. بنلغي مستمع التخزين وبنبطل تأثير المحاولات القديمة على الشاشة. | AuthProvider داخل useEffect | React effect cleanup, removeEventListener |
+
+## Task F3.1 — Move tokenStorage into the api layer
+
+- **Dependency Cycle (New)** — بتحصل لما طبقتين يعتمدوا على بعض. نقلنا تخزين الجلسة لـ `api` عشان `features` تستخدمها من غير ما `api` ترجع تعتمد على `features`. راجع `AuthContext.tsx:login` و`api/tokenStorage.ts:setTokens`. بحث عن `circular dependencies` و`dependency direction`.

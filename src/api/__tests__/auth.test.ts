@@ -49,7 +49,7 @@ afterEach(() => {
 
 async function tab() {
   vi.resetModules()
-  const store = await import('@/features/auth/tokenStorage')
+  const store = await import('../tokenStorage')
   const http = await import('../httpClient')
   const api = await import('../authApi')
   const { AuthProvider } = await import('@/features/auth/AuthContext')

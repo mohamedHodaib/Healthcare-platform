@@ -1,7 +1,7 @@
 import { authPaths, type AuthResult, type RefreshRequest } from './types'
 import {
   clearTokens, getAccessToken, getRefreshToken, getSessionId, getUser, setTokens,
-} from '@/features/auth/tokenStorage'
+} from './tokenStorage'
 
 const baseUrl = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, '')
 if (!baseUrl) {

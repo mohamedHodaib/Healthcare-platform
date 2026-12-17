@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import * as authApi from '@/api/authApi'
 import type { LoginRequest } from '@/api/types'
-import { getRefreshToken, getUser, listenForSessionChanges, setTokens, subscribe } from './tokenStorage'
+import { getRefreshToken, getUser, listenForSessionChanges, setTokens, subscribe } from '@/api/tokenStorage'
 import { AuthContext } from './useAuth'
 
 async function login(credentials: LoginRequest) {

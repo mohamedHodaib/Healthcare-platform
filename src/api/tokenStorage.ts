@@ -1,4 +1,4 @@
-import { claims, type AuthResult, type User } from '@/api/types'
+import { claims, type AuthResult, type User } from './types'
 
 let accessToken: string | null = null
 let user: User | null = null
