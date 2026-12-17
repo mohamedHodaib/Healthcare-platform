@@ -41,3 +41,13 @@
 ## Task F3.1 — Move tokenStorage into the api layer
 
 - **Dependency Cycle (New)** — بتحصل لما طبقتين يعتمدوا على بعض. نقلنا تخزين الجلسة لـ `api` عشان `features` تستخدمها من غير ما `api` ترجع تعتمد على `features`. راجع `AuthContext.tsx:login` و`api/tokenStorage.ts:setTokens`. بحث عن `circular dependencies` و`dependency direction`.
+
+## Task F3.2 — Login page
+
+| Name | Level | الفكرة واستخدامها هنا | Where | Search keywords |
+|---|---|---|---|---|
+| Controlled inputs | Basic | React بيتحكم في قيمة الحقل. بنحتفظ بالإيميل ونفضّي كلمة المرور عند الفشل. | LoginPage.tsx:LoginPage | React controlled input, useState onChange |
+| useMutation | New | بيتابع طلب الدخول ونتيجته. استخدمنا isPending لمنع التكرار وonError لمسح كلمة المرور. راجع TanStack Query في F1. | LoginPage.tsx:handleSubmit | TanStack useMutation, mutation isPending |
+| Render-based redirect | New | ظهور user بيحدد عرض Navigate. بنرجع لـstate.from بعد الدخول أو استرجاع الجلسة من غير تحويل مكرر. | LoginPage.tsx:LoginPage وloginHelpers.ts:getRedirectTarget | React Router Navigate, location state |
+| Pure functions | Basic | نفس المدخلات بتدي نفس النتيجة من غير تغيير حالة التطبيق. فصلنا رسائل الأخطاء ومسار الرجوع لاختبارهم من غير DOM. | loginHelpers.ts:getLoginErrors وgetRedirectTarget | pure functions, Vitest test.each |
+| Test-driven development | New | بنكتب الاختبار قبل التنفيذ. الدوال المؤقتة أثبتت إن الاختبارات بتكتشف النتائج الغلط. | loginHelpers.test.ts:test.each | red green refactor, assertion failure |
