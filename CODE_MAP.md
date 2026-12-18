@@ -14,7 +14,8 @@
 
 - `i18n/en.ts` بيحدد مفاتيح الرسائل و`i18n/ar.ts` بيطابقها وقت الفحص. اختبارات `i18n/__tests__/translate.test.ts` بتراجع المفاتيح والمتغيرات وأسماء اللغات.
 - `i18n/translate.ts` مستقل عن React وAPI. detectLanguage بيفضّل اللغة المخزنة ثم أول لغة متصفح مدعومة ثم العربية. directionOf بيرجع اتجاه الكتابة. translate بيبحث بالترتيب ويعوّض المتغيرات مرة واحدة أو بيرجع المفتاح لو الترجمة غايبة.
-- الواجهة وloginHelpers لسه مش مربوطين بالقواميس.
+- `i18n/browser.ts` بياخد التخزين وعنصر الصفحة كمدخلات. resolveInitialLanguage بيمرر نتيجة readStoredLanguage إلى detectLanguage. لو القراءة فشلت بيرجع للقواعد العادية من غير قيمة محفوظة. storeLanguage بيحفظ تحت `language` وبيرجع false لو الحفظ فشل.
+- applyDocumentLanguage بيحدّث lang وdir مع بعض باستخدام directionOf. `i18n/__tests__/browser.test.ts` بيختبر الدوال بتخزين بديل وعنصر بسيط من غير DOM. الواجهة وloginHelpers لسه مش مربوطين بالترجمة.
 
 ## المسارات الرئيسية
 

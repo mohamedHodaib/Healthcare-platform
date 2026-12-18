@@ -72,3 +72,15 @@
 | Language detection | New | بنختار اللغة من الإعداد المحفوظ ثم تفضيلات المتصفح، والعربية هي الافتراضية. | translate.ts:detectLanguage | language subtag, navigator.languages |
 
 راجع Pure functions وTest-driven development في F3.2، وMutation testing في F3.2b.
+
+## Task F3.2d — Browser adapters for i18n
+
+| Name | Level | الفكرة واستخدامها هنا | Where | Search keywords |
+|---|---|---|---|---|
+| Dependency Injection | New | بنمرر التخزين والعنصر كمدخلات عشان نختبرهم ببدائل من غير متصفح. | browser.ts:readStoredLanguage وapplyDocumentLanguage، browser.test.ts:fakeStorage | parameter injection, test fake |
+| TypeScript Pick | New | بنختار جزء من نوع موجود عشان كل دالة تطلب بس العملية اللي بتستخدمها. | browser.ts:StorageReader وStorageWriter | TypeScript Pick, utility types |
+| Exception handling | Basic | بنمسك خطأ التخزين ونرجع null للقراءة أو false للكتابة عشان اختيار اللغة يقدر يكمل. | browser.ts:readStoredLanguage وstoreLanguage | try catch, storage quota |
+| Browser adapter | New | دالة صغيرة بتوصل التخزين أو عنصر الصفحة بقواعد اللغة الموجودة من غير تكرارها. | browser.ts:resolveInitialLanguage وapplyDocumentLanguage | adapter pattern, pure functions |
+| HTML lang and dir | New | بنحدد لغة المحتوى واتجاه النص مع بعض عشان النطق والاتجاه يتغيروا مع اختيار المستخدم. | browser.ts:applyDocumentLanguage | HTML lang attribute, HTML dir attribute |
+
+راجع Pure functions وTest-driven development في F3.2، وMutation testing في F3.2b، وLanguage detection وRTL في F3.2c.
